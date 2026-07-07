@@ -12,6 +12,7 @@ import { Trophy, Users, Calendar, DollarSign } from 'lucide-react';
 import { z } from 'zod';
 import { SPORTS_LIST } from '@/components/SportIcons';
 import { supabase } from '@/integrations/supabase/client';
+import { PageLoader } from '@/components/PageLoader';
 
 const emailSchema = z.string().email('Please enter a valid email address');
 const passwordSchema = z.string().min(6, 'Password must be at least 6 characters');
@@ -127,11 +128,7 @@ export default function Auth() {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-primary text-xl font-semibold">Loading...</div>
-      </div>
-    );
+    return <PageLoader />;
   }
 
   return (

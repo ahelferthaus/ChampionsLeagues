@@ -7,6 +7,8 @@ import { LoadDemoDataButton } from '@/components/LoadDemoDataButton';
 import { MainNavigation } from '@/components/MainNavigation';
 import { Button } from '@/components/ui/button';
 import { DollarSign, CreditCard } from 'lucide-react';
+import { PageLoader } from '@/components/PageLoader';
+import { PageHeader } from '@/components/PageHeader';
 
 export default function Payments() {
   const { user, roles, loading: authLoading } = useAuth();
@@ -26,11 +28,7 @@ export default function Payments() {
   };
 
   if (authLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-primary text-xl font-semibold">Loading...</div>
-      </div>
-    );
+    return <PageLoader />;
   }
 
   if (!user) return null;
@@ -44,13 +42,11 @@ export default function Payments() {
       <MainNavigation />
 
       <main className="max-w-4xl mx-auto px-4 py-8">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground">Payments</h1>
-            <p className="text-muted-foreground">Manage team fees and payments</p>
-          </div>
-          <LoadDemoDataButton userId={user.id} onComplete={refetch} />
-        </div>
+        <PageHeader
+          title="Payments"
+          description="Manage team fees and payments"
+          actions={<LoadDemoDataButton userId={user.id} onComplete={refetch} />}
+        />
         {/* Summary Card */}
         <div className="bg-primary/10 rounded-lg p-6 mb-8">
           <div className="flex items-center justify-between">

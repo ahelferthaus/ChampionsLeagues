@@ -14,6 +14,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { toast } from '@/hooks/use-toast';
 import { Receipt, DollarSign, Settings, Users } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { PageLoader } from '@/components/PageLoader';
+import { PageHeader } from '@/components/PageHeader';
 
 export default function Expenses() {
   const { user, roles, loading: authLoading } = useAuth();
@@ -99,11 +101,7 @@ export default function Expenses() {
   }, [searchParams, refetch]);
 
   if (authLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-primary text-xl font-semibold">Loading...</div>
-      </div>
-    );
+    return <PageLoader />;
   }
 
   if (!user) return null;
@@ -130,27 +128,25 @@ export default function Expenses() {
       <MainNavigation />
 
       <main className="max-w-4xl mx-auto px-4 py-8">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground flex items-center gap-2">
-              <Receipt className="h-8 w-8" />
-              Expenses
-            </h1>
-            <p className="text-muted-foreground">Manage team expenses and reimbursements</p>
-          </div>
-          {isManager && (
-            <CreateExpenseDialog
-              teamId={currentTeamId}
-              teamMembers={teamMembers}
-              onCreateExpense={createExpense}
-            />
-          )}
-        </div>
+        <PageHeader
+          title="Expenses"
+          description="Manage team expenses and reimbursements"
+          icon={Receipt}
+          actions={
+            isManager && (
+              <CreateExpenseDialog
+                teamId={currentTeamId}
+                teamMembers={teamMembers}
+                onCreateExpense={createExpense}
+              />
+            )
+          }
+        />
 
         {/* Summary Card */}
         {pendingShares.length > 0 && (
           <Card className="mb-8 bg-primary/10 border-primary/20">
-            <CardContent className="flex items-center justify-between py-6">
+            <CardContent className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-4">
                 <div className="bg-primary/20 p-3 rounded-full">
                   <DollarSign className="h-8 w-8 text-primary" />

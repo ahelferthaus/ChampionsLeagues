@@ -20,6 +20,7 @@ import {
 import { User, Bell, Shield, Save, ArrowLeft, Mail, Phone, CreditCard, LogOut } from 'lucide-react';
 import { toast } from 'sonner';
 import { SPORTS_LIST, getSportInfo } from '@/components/SportIcons';
+import { PageLoader } from '@/components/PageLoader';
 
 export default function Profile() {
   const navigate = useNavigate();
@@ -93,11 +94,7 @@ export default function Profile() {
   };
 
   if (authLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-muted-foreground">Loading...</div>
-      </div>
-    );
+    return <PageLoader />;
   }
 
   return (

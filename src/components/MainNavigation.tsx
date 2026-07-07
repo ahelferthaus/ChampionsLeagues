@@ -64,12 +64,12 @@ export function MainNavigation() {
   return (
     <header className="bg-sidebar text-sidebar-foreground sticky top-0 z-50 border-b border-sidebar-border">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="flex items-center justify-between h-20 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 py-2 lg:h-20 lg:flex-nowrap lg:py-3">
           {/* Team Switcher */}
-          <div className="flex items-center gap-3 min-w-[240px]">
+          <div className="flex min-w-0 items-center gap-3">
             {team ? (
               <Select value={team.id} onValueChange={handleTeamChange}>
-                <SelectTrigger className="w-[220px] bg-sidebar-accent/50 border-sidebar-border">
+                <SelectTrigger className="w-[180px] sm:w-[220px] bg-sidebar-accent/50 border-sidebar-border" aria-label="Switch team">
                   <SelectValue>
                     <div className="flex items-center gap-2">
                       <img 
@@ -117,7 +117,11 @@ export function MainNavigation() {
           </div>
 
           {/* Navigation Tabs */}
-          <nav className="flex items-center gap-1">
+          <nav
+            aria-label="Primary"
+            className="order-3 -mx-4 w-[calc(100%+2rem)] overflow-x-auto px-4 lg:order-none lg:mx-0 lg:w-auto lg:overflow-visible"
+          >
+            <div className="flex w-max items-center gap-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = location.pathname === item.path;
@@ -127,7 +131,9 @@ export function MainNavigation() {
                   variant={isActive ? 'secondary' : 'ghost'}
                   size="sm"
                   onClick={() => navigate(item.path)}
-                  className={`gap-2 ${
+                  aria-label={item.label}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`shrink-0 gap-2 ${
                     isActive 
                       ? 'bg-sidebar-accent text-sidebar-accent-foreground' 
                       : 'text-sidebar-foreground/80 hover:text-sidebar-foreground hover:bg-sidebar-accent/20'
@@ -138,6 +144,7 @@ export function MainNavigation() {
                 </Button>
               );
             })}
+            </div>
           </nav>
 
           {/* Profile & Sign Out */}
@@ -146,7 +153,8 @@ export function MainNavigation() {
               variant={location.pathname === '/profile' ? 'secondary' : 'ghost'}
               size="sm" 
               onClick={() => navigate('/profile')}
-              className={`gap-2 ${
+              aria-label="Profile"
+              className={`shrink-0 gap-2 ${
                 location.pathname === '/profile'
                   ? 'bg-sidebar-accent text-sidebar-accent-foreground'
                   : 'text-sidebar-foreground/80 hover:text-sidebar-foreground hover:bg-sidebar-accent/20'
@@ -159,7 +167,8 @@ export function MainNavigation() {
               variant="ghost" 
               size="sm" 
               onClick={handleSignOut}
-              className="text-sidebar-foreground/80 hover:text-sidebar-foreground hover:bg-sidebar-accent/20"
+              aria-label="Sign out"
+              className="shrink-0 text-sidebar-foreground/80 hover:text-sidebar-foreground hover:bg-sidebar-accent/20"
             >
               <LogOut className="h-4 w-4" />
               <span className="hidden md:inline ml-2">Sign Out</span>

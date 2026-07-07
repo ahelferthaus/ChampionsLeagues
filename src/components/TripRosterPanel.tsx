@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, X, HelpCircle, UserPlus, Users } from 'lucide-react';
+import { Check, X, HelpCircle, UserPlus, Users, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -14,10 +14,10 @@ interface TripRosterPanelProps {
 }
 
 const STATUS_CONFIG: Record<TripRosterStatus, { label: string; color: string; icon: React.ReactNode }> = {
-  going: { label: 'Going', color: 'bg-green-100 text-green-800 border-green-200', icon: <Check className="h-3.5 w-3.5" /> },
-  not_going: { label: 'Not Going', color: 'bg-red-100 text-red-800 border-red-200', icon: <X className="h-3.5 w-3.5" /> },
-  maybe: { label: 'Maybe', color: 'bg-yellow-100 text-yellow-800 border-yellow-200', icon: <HelpCircle className="h-3.5 w-3.5" /> },
-  invited: { label: 'Invited', color: 'bg-blue-100 text-blue-800 border-blue-200', icon: <UserPlus className="h-3.5 w-3.5" /> },
+  going: { label: 'Going', color: 'bg-green-100 text-green-800 border-green-200 dark:bg-green-950 dark:text-green-300 dark:border-green-900', icon: <Check className="h-3.5 w-3.5" /> },
+  not_going: { label: 'Not Going', color: 'bg-red-100 text-red-800 border-red-200 dark:bg-red-950 dark:text-red-300 dark:border-red-900', icon: <X className="h-3.5 w-3.5" /> },
+  maybe: { label: 'Maybe', color: 'bg-yellow-100 text-yellow-800 border-yellow-200 dark:bg-yellow-950 dark:text-yellow-300 dark:border-yellow-900', icon: <HelpCircle className="h-3.5 w-3.5" /> },
+  invited: { label: 'Invited', color: 'bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-950 dark:text-blue-300 dark:border-blue-900', icon: <UserPlus className="h-3.5 w-3.5" /> },
 };
 
 function initials(name: string) {
@@ -45,6 +45,34 @@ export function TripRosterPanel({ trip, teamId }: TripRosterPanelProps) {
 
   const handleInviteAll = () => {
     addAllMembers(roster.map(m => m.id));
+  };
+
+  // Downloads the travel manifest as CSV using data already loaded in the panel.
+  const handleExportManifest = () => {
+    const escapeCell = (value: string | number | null | undefined) => {
+      const s = String(value ?? '');
+      return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+    const rows: (string | number | null | undefined)[][] = [
+      ['Name', 'Role', 'Jersey #', 'RSVP Status'],
+      ...roster.map(m => {
+        const entry = getEntry(m.id);
+        return [
+          m.profile?.full_name ?? 'Unknown',
+          m.role,
+          m.jersey_number ?? '',
+          entry ? STATUS_CONFIG[entry.status].label : 'No response',
+        ];
+      }),
+    ];
+    const csv = rows.map(r => r.map(escapeCell).join(',')).join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${trip.name.replace(/\s+/g, '-')}-manifest.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
   };
 
   const memberMatchesTab = (memberId: string) => {
@@ -78,6 +106,9 @@ export function TripRosterPanel({ trip, teamId }: TripRosterPanelProps) {
               variant={status === s ? 'default' : 'outline'}
               className={`h-7 px-2 text-xs ${status === s ? '' : 'text-muted-foreground'}`}
               onClick={() => upsertStatus(member.id, s)}
+              aria-pressed={status === s}
+              aria-label={`Mark ${name} as ${STATUS_CONFIG[s].label}`}
+              title={STATUS_CONFIG[s].label}
             >
               {s === 'going' && <Check className="h-3.5 w-3.5" />}
               {s === 'maybe' && <HelpCircle className="h-3.5 w-3.5" />}
@@ -91,6 +122,7 @@ export function TripRosterPanel({ trip, teamId }: TripRosterPanelProps) {
               className="h-7 px-2 text-xs text-muted-foreground hover:text-destructive"
               onClick={() => removeEntry(member.id)}
               title="Remove from trip"
+              aria-label={`Remove ${name} from trip`}
             >
               <X className="h-3 w-3" />
             </Button>
@@ -139,6 +171,17 @@ export function TripRosterPanel({ trip, teamId }: TripRosterPanelProps) {
           Total: {roster.length}
         </Badge>
       </div>
+
+      {/* Manifest export */}
+      <Button
+        size="sm"
+        className="w-full"
+        onClick={handleExportManifest}
+        disabled={roster.length === 0}
+      >
+        <Download className="h-4 w-4 mr-2" />
+        Export Manifest (CSV)
+      </Button>
 
       {/* Invite all */}
       {entries.length === 0 && roster.length > 0 && (

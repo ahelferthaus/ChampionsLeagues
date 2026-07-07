@@ -7,6 +7,8 @@ import { LoadDemoDataButton } from '@/components/LoadDemoDataButton';
 import { useTeamResources } from '@/hooks/useTeamResources';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { FolderOpen, FileText, Link2, Calendar } from 'lucide-react';
+import { PageLoader } from '@/components/PageLoader';
+import { PageHeader } from '@/components/PageHeader';
 
 export default function Resources() {
   const { user, loading: authLoading, roles } = useAuth();
@@ -24,11 +26,7 @@ export default function Resources() {
   }, [user, authLoading, navigate]);
 
   if (authLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-primary text-xl font-semibold">Loading...</div>
-      </div>
-    );
+    return <PageLoader />;
   }
 
   if (!user) return null;
@@ -38,19 +36,14 @@ export default function Resources() {
       <MainNavigation />
 
       <main className="max-w-7xl mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground">Team Resources</h1>
-            <p className="text-muted-foreground">
-              Access shared documents, links, and team information
-            </p>
-          </div>
-          <LoadDemoDataButton userId={user.id} onComplete={refetch} />
-        </div>
+        <PageHeader
+          title="Team Resources"
+          description="Access shared documents, links, and team information"
+          actions={<LoadDemoDataButton userId={user.id} onComplete={refetch} />}
+        />
 
         {/* Quick Stats */}
-        <div className="grid gap-4 md:grid-cols-4 mb-8">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 mb-8">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Total Resources</CardTitle>

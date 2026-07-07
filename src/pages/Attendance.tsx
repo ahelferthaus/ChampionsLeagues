@@ -11,6 +11,8 @@ import { Badge } from '@/components/ui/badge';
 import { Check, X, Clock, Users } from 'lucide-react';
 import { format, startOfWeek, endOfWeek, isWithinInterval, addWeeks } from 'date-fns';
 import { demoPlayerNames } from '@/lib/demo-roster-data';
+import { PageLoader } from '@/components/PageLoader';
+import { PageHeader } from '@/components/PageHeader';
 
 export default function Attendance() {
   const { user, loading: authLoading, roles } = useAuth();
@@ -28,11 +30,7 @@ export default function Attendance() {
   }, [user, authLoading, navigate]);
 
   if (authLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-primary text-xl font-semibold">Loading...</div>
-      </div>
-    );
+    return <PageLoader />;
   }
 
   if (!user) return null;
@@ -85,31 +83,28 @@ export default function Attendance() {
       <MainNavigation />
 
       <main className="max-w-6xl mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground">Attendance</h1>
-            <p className="text-muted-foreground">
-              Track player attendance for practices and games
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <LoadDemoDataButton userId={user.id} onComplete={refetch} />
-            <Select value={selectedWeek} onValueChange={setSelectedWeek}>
-              <SelectTrigger className="w-40">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="previous">Last Week</SelectItem>
-                <SelectItem value="current">This Week</SelectItem>
-                <SelectItem value="next">Next Week</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
+        <PageHeader
+          title="Attendance"
+          description="Track player attendance for practices and games"
+          actions={
+            <>
+              <LoadDemoDataButton userId={user.id} onComplete={refetch} />
+              <Select value={selectedWeek} onValueChange={setSelectedWeek}>
+                <SelectTrigger className="w-40" aria-label="Select week">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="previous">Last Week</SelectItem>
+                  <SelectItem value="current">This Week</SelectItem>
+                  <SelectItem value="next">Next Week</SelectItem>
+                </SelectContent>
+              </Select>
+            </>
+          }
+        />
 
         {/* Summary Cards */}
-        <div className="grid gap-4 md:grid-cols-4 mb-8">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 mb-8">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Events This Week</CardTitle>

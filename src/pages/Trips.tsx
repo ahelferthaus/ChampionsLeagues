@@ -13,6 +13,8 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Plane, MapPin, Users } from 'lucide-react';
 import { downloadICS, generateTripICS } from '@/lib/calendar-export';
+import { PageLoader } from '@/components/PageLoader';
+import { PageHeader } from '@/components/PageHeader';
 
 export default function Trips() {
   const { user, loading: authLoading } = useAuth();
@@ -30,11 +32,7 @@ export default function Trips() {
   }, [user, authLoading, navigate]);
 
   if (authLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-primary text-xl font-semibold">Loading...</div>
-      </div>
-    );
+    return <PageLoader />;
   }
 
   if (!user) return null;
@@ -57,21 +55,21 @@ export default function Trips() {
       <MainNavigation />
 
       <main className="max-w-4xl mx-auto px-4 py-8">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground">Trips & Travel</h1>
-            <p className="text-muted-foreground">Plan and manage team travel</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <LoadDemoDataButton userId={user.id} onComplete={refetch} />
-            <CreateTripDialog userId={user.id} onCreateTrip={createTrip} />
-          </div>
-        </div>
+        <PageHeader
+          title="Trips & Travel"
+          description="Plan and manage team travel"
+          actions={
+            <>
+              <LoadDemoDataButton userId={user.id} onComplete={refetch} />
+              <CreateTripDialog userId={user.id} onCreateTrip={createTrip} />
+            </>
+          }
+        />
         {/* Summary */}
-        <div className="bg-secondary/10 rounded-lg p-6 mb-8">
+        <div className="bg-primary/10 rounded-lg p-6 mb-8">
           <div className="flex items-center gap-4">
-            <div className="bg-secondary/20 p-3 rounded-full">
-              <MapPin className="h-8 w-8 text-secondary-foreground" />
+            <div className="bg-primary/20 p-3 rounded-full">
+              <MapPin className="h-8 w-8 text-primary" />
             </div>
             <div>
               <p className="text-sm text-muted-foreground">Upcoming Trips</p>
@@ -121,7 +119,7 @@ export default function Trips() {
 
       {/* Trip Roster Dialog */}
       <Dialog open={!!rosterTrip} onOpenChange={open => !open && setRosterTrip(null)}>
-        <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Users className="h-5 w-5" />

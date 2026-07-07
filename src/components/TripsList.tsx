@@ -29,9 +29,12 @@ export function TripsList({ trips, loading, onPlanTrip, onExportTrip, onManageRo
   if (trips.length === 0) {
     return (
       <Card className="border-dashed">
-        <CardContent className="flex flex-col items-center justify-center py-8 text-center">
+        <CardContent className="flex flex-col items-center justify-center py-12 text-center">
           <MapPin className="h-12 w-12 text-muted-foreground mb-4" />
-          <p className="text-muted-foreground">No trips scheduled</p>
+          <p className="font-medium text-foreground mb-1">No trips scheduled</p>
+          <p className="text-sm text-muted-foreground">
+            Create a trip to start planning travel and building your trip roster.
+          </p>
         </CardContent>
       </Card>
     );
@@ -83,13 +86,13 @@ export function TripsList({ trips, loading, onPlanTrip, onExportTrip, onManageRo
             {/* Action buttons */}
             <div className="flex gap-2 mt-4 pt-2 border-t flex-wrap">
               {onManageRoster && (
-                <Button size="sm" variant="outline" onClick={() => onManageRoster(trip)}>
+                <Button size="sm" onClick={() => onManageRoster(trip)}>
                   <Users className="h-4 w-4 mr-2" />
-                  Roster
+                  Trip Roster
                 </Button>
               )}
               {isUpcoming(trip.departure_date) && onPlanTrip && (
-                <Button size="sm" onClick={() => onPlanTrip(trip)}>
+                <Button size="sm" variant="outline" onClick={() => onPlanTrip(trip)}>
                   <Plane className="h-4 w-4 mr-2" />
                   Plan Trip
                 </Button>

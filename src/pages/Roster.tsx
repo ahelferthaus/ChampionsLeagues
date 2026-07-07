@@ -10,6 +10,8 @@ import { useMessages } from '@/hooks/useMessages';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Users, MessageSquare, Mail } from 'lucide-react';
+import { PageLoader } from '@/components/PageLoader';
+import { PageHeader } from '@/components/PageHeader';
 
 export default function Roster() {
   const { user, loading: authLoading, roles } = useAuth();
@@ -25,11 +27,7 @@ export default function Roster() {
   }, [user, authLoading, navigate]);
 
   if (authLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-primary text-xl font-semibold">Loading...</div>
-      </div>
-    );
+    return <PageLoader />;
   }
 
   if (!user) return null;
@@ -44,24 +42,19 @@ export default function Roster() {
       <MainNavigation />
 
       <main className="max-w-7xl mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground">Team Roster</h1>
-            <p className="text-muted-foreground">
-              Manage players, staff, and team communications
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <LoadDemoDataButton userId={user.id} onComplete={refetch} />
-            {isManager && (
-              <ComposeMessageDialog onSend={handleSendMessage} />
-            )}
-          </div>
-        </div>
+        <PageHeader
+          title="Team Roster"
+          description="Manage players, staff, and team communications"
+          actions={
+            <>
+              <LoadDemoDataButton userId={user.id} onComplete={refetch} />
+              {isManager && <ComposeMessageDialog onSend={handleSendMessage} />}
+            </>
+          }
+        />
 
         {/* Summary Cards */}
-        <div className="grid gap-4 md:grid-cols-3 mb-8">
+        <div className="grid gap-4 sm:grid-cols-3 mb-8">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Total Players</CardTitle>

@@ -90,10 +90,10 @@ export function AttendanceTracker({
             </CardDescription>
           </div>
           <div className="flex gap-2 text-sm">
-            <Badge variant="secondary" className="bg-green-100 text-green-700">
+            <Badge variant="secondary" className="bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300">
               {attendanceSummary.present} present
             </Badge>
-            <Badge variant="secondary" className="bg-red-100 text-red-700">
+            <Badge variant="secondary" className="bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300">
               {attendanceSummary.absent} absent
             </Badge>
           </div>

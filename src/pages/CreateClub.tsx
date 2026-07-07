@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { useToast } from '@/hooks/use-toast';
 import { Trophy, ArrowLeft, Building2 } from 'lucide-react';
 import { z } from 'zod';
+import { PageLoader } from '@/components/PageLoader';
 
 const clubSchema = z.object({
   name: z.string().min(2, 'Club name must be at least 2 characters'),
@@ -90,11 +91,7 @@ export default function CreateClub() {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-primary text-xl font-semibold">Loading...</div>
-      </div>
-    );
+    return <PageLoader />;
   }
 
   return (

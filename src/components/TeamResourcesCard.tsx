@@ -21,8 +21,8 @@ interface TeamResourcesCardProps {
 }
 
 const resourceTypeConfig = {
-  link: { icon: ExternalLink, label: 'Link', color: 'bg-blue-100 text-blue-700' },
-  google_drive: { icon: FolderOpen, label: 'Google Drive', color: 'bg-green-100 text-green-700' },
+  link: { icon: ExternalLink, label: 'Link', color: 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300' },
+  google_drive: { icon: FolderOpen, label: 'Google Drive', color: 'bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300' },
   document: { icon: FileText, label: 'Document', color: 'bg-purple-100 text-purple-700' },
   event_link: { icon: Calendar, label: 'Event', color: 'bg-orange-100 text-orange-700' },
   form: { icon: ClipboardList, label: 'Form', color: 'bg-pink-100 text-pink-700' },

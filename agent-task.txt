@@ -1,0 +1,42 @@
+You are working on the Champions Leagues app - a youth sports travel and expense management platform.
+
+Your task: Build trip roster management - the "who's going" coordination flow for team trips.
+
+This is the #1 pain point for travel team managers: collecting player availability, legal names for flights, dietary restrictions, and emergency contacts across 15-25 families. Right now the Trips page just shows trips with no player tracking.
+
+What to build:
+
+1. TRIP ROSTER TABLE (new Supabase table: trip_roster)
+   - trip_id, user_id, player_name (legal name for flights), status (going/not_going/pending), dietary_restrictions, emergency_contact_name, emergency_contact_phone, notes, created_at
+   - Add migration file in supabase/migrations/
+
+2. RSVP FLOW (parent/player view)
+   - On the Trips page, each trip card should have a "RSVP" button
+   - Opens a dialog: Going / Not Going toggle, legal name field (with note: "must match government ID"), dietary restrictions, emergency contact
+   - Saves to trip_roster table
+   - Shows their current RSVP status on the card (Going / Not Going / Pending)
+
+3. MANAGER ROSTER VIEW
+   - On the Trips page, managers see a "View Roster" button per trip
+   - Opens a panel/dialog showing: total going, total not going, total pending
+   - Table of all team members: name, status badge (Going/Not Going/Pending), legal name, dietary notes
+   - Export button: copies roster as CSV text (name, legal name, dietary, emergency contact) - useful for sending to airline/hotel
+
+4. TRIP SUMMARY CARD UPDATE
+   - Show headcount on each trip card: "X going / Y pending / Z not going"
+
+Constraints:
+- Read these files first to understand existing patterns:
+  - src/hooks/useTrips.tsx
+  - src/hooks/useRoster.tsx  
+  - src/hooks/useAttendance.tsx (for patterns on tracking attendance)
+  - src/components/TripsList.tsx
+  - src/components/CreateTripDialog.tsx
+  - src/pages/Trips.tsx
+  - src/integrations/supabase/types.ts
+- Use shadcn/ui components (Dialog, Badge, Table, Button) consistent with existing UI
+- Add demo data: a few roster entries for the demo trip so it looks real without needing real users
+- Do not break existing trip functionality
+- Verify it compiles with: npm run build
+
+After building, commit with message "feat: trip roster management - RSVP flow, manager view, CSV export"

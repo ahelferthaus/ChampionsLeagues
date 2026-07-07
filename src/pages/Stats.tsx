@@ -9,6 +9,8 @@ import { VideoLinksCard } from '@/components/VideoLinksCard';
 import { LoadDemoDataButton } from '@/components/LoadDemoDataButton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Trophy, Users, Video, BarChart3 } from 'lucide-react';
+import { PageLoader } from '@/components/PageLoader';
+import { PageHeader } from '@/components/PageHeader';
 
 export default function Stats() {
   const { user, loading: authLoading } = useAuth();
@@ -21,11 +23,7 @@ export default function Stats() {
   }, [user, authLoading, navigate]);
 
   if (authLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-primary text-xl font-semibold">Loading...</div>
-      </div>
-    );
+    return <PageLoader />;
   }
 
   if (!user) return null;
@@ -35,16 +33,11 @@ export default function Stats() {
       <MainNavigation />
 
       <main className="max-w-7xl mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground">Team Stats</h1>
-            <p className="text-muted-foreground">
-              Season statistics, league standings, and game footage
-            </p>
-          </div>
-          <LoadDemoDataButton userId={user.id} onComplete={() => {}} />
-        </div>
+        <PageHeader
+          title="Team Stats"
+          description="Season statistics, league standings, and game footage"
+          actions={<LoadDemoDataButton userId={user.id} onComplete={() => {}} />}
+        />
 
         {/* Team Stats Summary */}
         <div className="mb-8">

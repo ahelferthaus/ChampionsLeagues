@@ -12,6 +12,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Calendar as CalendarIcon, List, Download } from 'lucide-react';
 import { downloadICS, generateEventsICS } from '@/lib/calendar-export';
+import { PageLoader } from '@/components/PageLoader';
+import { PageHeader } from '@/components/PageHeader';
 
 export default function Schedule() {
   const { user, loading: authLoading } = useAuth();
@@ -26,11 +28,7 @@ export default function Schedule() {
   }, [user, authLoading, navigate]);
 
   if (authLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-primary text-xl font-semibold">Loading...</div>
-      </div>
-    );
+    return <PageLoader />;
   }
 
   if (!user) return null;
@@ -48,23 +46,23 @@ export default function Schedule() {
       <MainNavigation />
 
       <main className="max-w-6xl mx-auto px-4 py-8">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground">Team Schedule</h1>
-            <p className="text-muted-foreground">Manage games, practices, and events</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <LoadDemoDataButton userId={user.id} onComplete={refetch} />
-            <ScheduleImportDialog onImport={importEvents} />
-            <Button variant="outline" onClick={handleExportAll} disabled={events.length === 0}>
-              <Download className="h-4 w-4 mr-2" />
-              Export
-            </Button>
-          </div>
-        </div>
+        <PageHeader
+          title="Team Schedule"
+          description="Manage games, practices, and events"
+          actions={
+            <>
+              <LoadDemoDataButton userId={user.id} onComplete={refetch} />
+              <ScheduleImportDialog onImport={importEvents} />
+              <Button variant="outline" onClick={handleExportAll} disabled={events.length === 0}>
+                <Download className="h-4 w-4 mr-2" />
+                Export
+              </Button>
+            </>
+          }
+        />
         {/* Summary */}
         <div className="bg-primary/10 rounded-lg p-6 mb-8">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
               <div className="bg-primary/20 p-3 rounded-full">
                 <CalendarIcon className="h-8 w-8 text-primary" />

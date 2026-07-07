@@ -7,6 +7,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from '@/hooks/use-toast';
 import { GraduationCap, Video, Mail, Search } from 'lucide-react';
+import { PageLoader } from '@/components/PageLoader';
+import { PageHeader } from '@/components/PageHeader';
 
 export default function Recruiting() {
   const { user, loading: authLoading } = useAuth();
@@ -44,11 +46,7 @@ export default function Recruiting() {
   }, [searchParams]);
 
   if (authLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-primary text-xl font-semibold">Loading...</div>
-      </div>
-    );
+    return <PageLoader />;
   }
 
   if (!user) return null;
@@ -58,15 +56,11 @@ export default function Recruiting() {
       <MainNavigation />
 
       <main className="max-w-4xl mx-auto px-4 py-8">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-foreground flex items-center gap-2">
-            <GraduationCap className="h-8 w-8" />
-            College Recruiting
-          </h1>
-          <p className="text-muted-foreground mt-1">
-            AI-powered tools to help you navigate the college recruiting process
-          </p>
-        </div>
+        <PageHeader
+          title="College Recruiting"
+          description="AI-powered tools to help you navigate the college recruiting process"
+          icon={GraduationCap}
+        />
 
         <Tabs defaultValue="video" className="space-y-6">
           <TabsList className="grid w-full grid-cols-3">
