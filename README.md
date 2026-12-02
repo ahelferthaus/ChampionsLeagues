@@ -105,6 +105,15 @@ A comprehensive platform specification (BRD, FRD, user stories, architecture, ro
 | Video/Recruiting | ⚠️ Partial |
 | Player & Team Stats | ⚠️ Partial |
 
+### Product priorities
+
+1. Make the manager's weekly loop—schedule, attendance, trip RSVP, and payment follow-up—the default dashboard journey.
+2. Replace silent demo fallbacks with clearly labeled empty states or an explicit sample workspace.
+3. Complete one operational workflow end to end before expanding recruiting and AI features.
+4. Add automated smoke tests for authentication, team selection, trip RSVP, and expense splitting.
+
+The app uses route-level code splitting and stable vendor chunks so families download each operational module only when they open it. `npm run build` reports the production chunk sizes; treat any new chunk above 500 kB as a performance regression to investigate.
+
 ## 📄 License
 
 Private — All rights reserved.

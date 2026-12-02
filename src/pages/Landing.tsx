@@ -121,15 +121,15 @@ export default function Landing() {
                 <ChevronRight className="h-5 w-5 ml-2" />
               </Button>
             </Link>
-            <Button size="lg" variant="outline" className="text-lg px-8 py-6 border-sidebar-border text-sidebar-foreground hover:bg-sidebar-accent">
-              See How It Works
+            <Button asChild size="lg" variant="outline" className="text-lg px-8 py-6 border-sidebar-border text-sidebar-foreground hover:bg-sidebar-accent">
+              <a href="#features">See How It Works</a>
             </Button>
           </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="py-20 px-4">
+      <section id="features" className="scroll-mt-8 py-20 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
@@ -189,7 +189,7 @@ export default function Landing() {
                     </div>
                     <div>
                       <p className="font-semibold text-card-foreground">U14 Lightning</p>
-                      <p className="text-sm text-muted-foreground">Fall Season 2026</p>
+                    <p className="text-sm text-muted-foreground">2026–27 Season</p>
                     </div>
                   </div>
                   
@@ -225,7 +225,7 @@ export default function Landing() {
             Ready to Simplify Team Management?
           </h2>
           <p className="text-lg text-sidebar-foreground/80 mb-8 max-w-2xl mx-auto">
-            Join thousands of teams already using Champions to streamline their operations.
+            Bring schedules, travel RSVPs, expenses, payments, and team communication into one shared workspace.
           </p>
           <Link to="/auth">
             <Button size="lg" className="text-lg px-8 py-6 bg-primary hover:bg-primary/90">
